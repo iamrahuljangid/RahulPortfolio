@@ -1,0 +1,18 @@
+# Rahul Kumar Jangid | Full-Stack Developer
+
+Rahul Kumar Jangid is a Full-Stack Developer specializing in React, Django, and modern AI-assisted web development.
+
+## Site Map
+- [Home](https://rahuljangid.com/)
+- [Projects](https://rahuljangid.com/projects)
+- [Skills](https://rahuljangid.com/skills)
+- [Contact](https://rahuljangid.com/contact)
+
+## Links
+- [Main Website](https://rahuljangid.com/)
+- [GitHub Profile](https://github.com/iamrahuljangid)
+
+## Technologies
+- Frontend: React, Tailwind CSS, Framer Motion
+- Backend: Django, Python, PostgreSQL
+- AI Tools: Prompt Engineering, Groq API, LLMs
