@@ -1,4 +1,13 @@
 from django.db import models
+from django.conf import settings
+from django.core.files.storage import FileSystemStorage
+
+if not settings.DEBUG:
+    from cloudinary_storage.storage import RawMediaCloudinaryStorage
+    pdf_storage = RawMediaCloudinaryStorage()
+else:
+    pdf_storage = FileSystemStorage()
+
 
 class Project(models.Model):
     title = models.CharField(max_length=200)
@@ -27,7 +36,7 @@ class Subject(models.Model):
 class StudyNote(models.Model):
     title = models.CharField(max_length=200)
     subject = models.ForeignKey(Subject, on_delete=models.CASCADE, related_name='notes')
-    pdf_file = models.FileField(upload_to='study_notes/')
+    pdf_file = models.FileField(upload_to='study_notes/', storage=pdf_storage)   # 🚀 FIX
     upload_date = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
@@ -108,7 +117,8 @@ class About(models.Model):
     website_tech_stack = models.CharField(max_length=500, blank=True, null=True,
         default='React.js, Tailwind CSS, Framer Motion, GSAP, Django REST, PostgreSQL',
         help_text="Comma-separated technologies used to build this portfolio")
-    resume = models.FileField(upload_to='resumes/', blank=True, null=True, help_text="Upload your PDF resume")
+    resume = models.FileField(upload_to='resumes/', blank=True, null=True, storage=pdf_storage,   # 🚀 FIX
+        help_text="Upload your PDF resume")
 
 
 
@@ -163,4 +173,3 @@ class Contact(models.Model):
     class Meta:
         ordering = ['-created_at']
         verbose_name_plural = "Contact Messages"
-
