@@ -536,46 +536,78 @@ const Home = () => {
                             <ScrambleHeading tag="span" text="Portfolio" /> <span className="text-[#38bdf8]">Tech Stack</span>
                         </h2>
                         <p className="text-slate-400 max-w-2xl mx-auto text-sm md:text-base">
-                            An overview of the technologies and tools used to design, build, and deploy this interactive portfolio website.
+                            An overview of the technologies, databases, and deployment platforms used to design, build, and host this interactive portfolio website.
                         </p>
+
+                        {/* Domain Link Badge */}
+                        <motion.a
+                            href="https://rahulportfolio-gules.vercel.app/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            whileHover={{ scale: 1.05 }}
+                            whileTap={{ scale: 0.95 }}
+                            className="inline-flex items-center gap-2 mt-6 px-5 py-2.5 bg-[#0f172a] border border-slate-700/80 rounded-full text-[#38bdf8] text-sm font-mono hover:bg-[#1e293b] hover:border-[#38bdf8]/50 hover:shadow-[0_0_15px_rgba(56,189,248,0.2)] transition-all duration-300"
+                        >
+                            <svg className="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" /></svg>
+                            rahulportfolio-gules.vercel.app
+                        </motion.a>
                     </div>
 
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
-                        <div className="bg-[#1e293b]/30 border border-slate-700/50 rounded-2xl p-8 hover:border-[#38bdf8]/40 transition-all duration-300 shadow-lg">
+                    {/* Adjusted Grid from 3 columns to 4 columns for the new Deployment card */}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
+
+                        {/* 1. Frontend */}
+                        <div className="bg-[#1e293b]/30 border border-slate-700/50 rounded-2xl p-6 hover:border-[#38bdf8]/40 transition-all duration-300 shadow-lg flex flex-col">
                             <div className="w-12 h-12 bg-slate-800 rounded-lg flex justify-center items-center text-[#38bdf8] mb-6">
                                 <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" /></svg>
                             </div>
                             <h3 className="text-xl font-bold text-white mb-4">Frontend</h3>
-                            <div className="flex flex-wrap gap-2">
+                            <div className="flex flex-wrap gap-2 mt-auto">
                                 {['React.js', 'Vite', 'Tailwind CSS', 'Framer Motion', 'GSAP'].map((tech, i) => (
                                     <span key={i} className="bg-[#0f172a] border border-slate-700 text-slate-300 px-3 py-1.5 rounded-md text-xs font-medium shadow-sm">{tech}</span>
                                 ))}
                             </div>
                         </div>
 
-                        <div className="bg-[#1e293b]/30 border border-slate-700/50 rounded-2xl p-8 hover:border-[#38bdf8]/40 transition-all duration-300 shadow-lg">
+                        {/* 2. Backend */}
+                        <div className="bg-[#1e293b]/30 border border-slate-700/50 rounded-2xl p-6 hover:border-[#38bdf8]/40 transition-all duration-300 shadow-lg flex flex-col">
                             <div className="w-12 h-12 bg-slate-800 rounded-lg flex justify-center items-center text-emerald-400 mb-6">
                                 <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01" /></svg>
                             </div>
                             <h3 className="text-xl font-bold text-white mb-4">Backend</h3>
-                            <div className="flex flex-wrap gap-2">
-                                {['Django', 'Python', 'Django REST', 'SQLite', 'PostgreSQL'].map((tech, i) => (
+                            <div className="flex flex-wrap gap-2 mt-auto">
+                                {['Django', 'Python', 'Django REST'].map((tech, i) => (
                                     <span key={i} className="bg-[#0f172a] border border-slate-700 text-slate-300 px-3 py-1.5 rounded-md text-xs font-medium shadow-sm">{tech}</span>
                                 ))}
                             </div>
                         </div>
 
-                        <div className="bg-[#1e293b]/30 border border-slate-700/50 rounded-2xl p-8 hover:border-[#38bdf8]/40 transition-all duration-300 shadow-lg">
-                            <div className="w-12 h-12 bg-slate-800 rounded-lg flex justify-center items-center text-purple-400 mb-6">
-                                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+                        {/* 3. Deployment & Database (NEW CARD) */}
+                        <div className="bg-[#1e293b]/30 border border-slate-700/50 rounded-2xl p-6 hover:border-[#38bdf8]/40 transition-all duration-300 shadow-lg flex flex-col">
+                            <div className="w-12 h-12 bg-slate-800 rounded-lg flex justify-center items-center text-orange-400 mb-6">
+                                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" /></svg>
                             </div>
-                            <h3 className="text-xl font-bold text-white mb-4">AI Integration</h3>
-                            <div className="flex flex-wrap gap-2">
-                                {['Groq API', 'LLaMA 3', 'Prompt Eng.', 'Axios', 'Requests'].map((tech, i) => (
+                            <h3 className="text-xl font-bold text-white mb-4">Deployment</h3>
+                            <div className="flex flex-wrap gap-2 mt-auto">
+                                {['Vercel (Frontend)', 'Render (Backend)', 'Neon (PostgreSQL)'].map((tech, i) => (
                                     <span key={i} className="bg-[#0f172a] border border-slate-700 text-slate-300 px-3 py-1.5 rounded-md text-xs font-medium shadow-sm">{tech}</span>
                                 ))}
                             </div>
                         </div>
+
+                        {/* 4. AI Integration */}
+                        <div className="bg-[#1e293b]/30 border border-slate-700/50 rounded-2xl p-6 hover:border-[#38bdf8]/40 transition-all duration-300 shadow-lg flex flex-col">
+                            <div className="w-12 h-12 bg-slate-800 rounded-lg flex justify-center items-center text-purple-400 mb-6">
+                                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+                            </div>
+                            <h3 className="text-xl font-bold text-white mb-4">AI Integration</h3>
+                            <div className="flex flex-wrap gap-2 mt-auto">
+                                {['Groq API', 'LLaMA 3', 'Prompt Eng.'].map((tech, i) => (
+                                    <span key={i} className="bg-[#0f172a] border border-slate-700 text-slate-300 px-3 py-1.5 rounded-md text-xs font-medium shadow-sm">{tech}</span>
+                                ))}
+                            </div>
+                        </div>
+
                     </div>
                 </motion.div>
             </section>
